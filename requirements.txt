@@ -1,0 +1,11 @@
+numpy>=1.26
+scipy>=1.11
+scikit-image>=0.22
+opencv-python-headless>=4.9
+tifffile>=2024.1
+matplotlib>=3.8
+pandas>=2.1
+torch>=2.2
+torchvision>=0.17
+cellpose>=4.0
+gradio>=5.0
