@@ -67,6 +67,9 @@ is one physical rule, and it is listed in the ablation table.
 | `predictions_experiment.csv` | the rejected variant's answers, for comparison only |
 | `summary.md` | the two-page write-up |
 
+`attic/` holds the abandoned first problem (1.11, segmentation): kept for provenance, not
+runnable, and not part of this entry — see `attic/README.md`.
+
 ## How it works, briefly
 
 Eight numbers a microscopist would describe out loud: unexplained stage drift in nanometres,
