@@ -6,7 +6,7 @@ stage log, decide whether what changed was the **specimen**, the **instrument**,
 
 Microscopy Hackathon 3, problem **1.10 — Distinguishing real features from artefacts:
 Sample, Instrument or Beam?** (Roberto dos Reis, Northwestern). Solo entry.
-Written summary: [`summary.md`](summary.md).
+Two-page write-up: [`docs/summary.pdf`](docs/summary.pdf) · source: [`summary.md`](summary.md).
 
 ## The result
 
@@ -65,10 +65,16 @@ is one physical rule, and it is listed in the ablation table.
 | `models/tem_origin.joblib` | fitted scaler + classifier (2 KB), used by the demo |
 | `predictions.csv` | 90 rows: our answer for every series (the 60 test rows are the submission) |
 | `predictions_experiment.csv` | the rejected variant's answers, for comparison only |
-| `summary.md` | the two-page write-up |
+| `summary.md` | the write-up source |
+| `docs/summary.pdf` | the 2-page PDF submitted to the organisers |
 
 `attic/` holds the abandoned first problem (1.11, segmentation): kept for provenance, not
 runnable, and not part of this entry — see `attic/README.md`.
+
+**Provenance.** Work on this problem began on 15 December 2026 (IST), before the official
+opening session, using the challenge data released on 14 December. The earlier exploration
+of problem 1.11 (14 December) was abandoned and is archived under `attic/`; it is not part of
+this entry.
 
 ## How it works, briefly
 

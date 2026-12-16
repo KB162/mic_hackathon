@@ -5,6 +5,11 @@ Microscopy Hackathon 3 · problem **1.10 — Distinguishing real features from a
 Sample, Instrument or Beam?** (Roberto dos Reis, Northwestern) · solo entry
 Code: `github.com/KB162/mic_hackathon` · Demo: `python app_tem.py`
 
+**Disclosure.** Work on this problem began on 15 December 2026 (IST), before the official
+opening session, using the challenge data released on 14 December. An earlier exploration of
+problem 1.11 on 14 December was abandoned; it is archived, unsubmitted, under `attic/` and is
+not part of this entry.
+
 ---
 
 ## The decision
@@ -106,9 +111,9 @@ is most needed for. A stated limit is worth more than a number we cannot defend.
 ## An improvement we tested and rejected
 
 Normalising the measured change by the error the stage log itself admits adds one feature
-(`sig`) and reaches **76.5** (5 misses), and it never loses across training sizes (+1.3 to
-+4.8 over 200 stratified splits each). We did not adopt it: only +0.7 of that gain is on the
-contested specimens, and the normaliser varies from 0.005 to 0.44 across cases, so it partly
+(`sig`) and reaches **76.5** (5 misses), and it never loses across training sizes (+1.1 to
++3.9 over 200 stratified splits each). We did not adopt it: only +0.7 of that gain is on the
+contested specimens, and the normaliser varies from 0.005 to 0.47 across cases, so it partly
 re-encodes pixel size — the one input we removed on purpose. Adding pixel size itself as a
 ninth feature changes nothing (74.5, same six misses). The variant is reproducible
 (`python -m src.tem_experiment`) and writes its own predictions file.
@@ -131,4 +136,20 @@ ninth feature changes nothing (74.5, same six misses). The variant is reproducib
   prior is the challenge's own; pixel size does not help) but we cannot rule it out.
 - **Five frames.** Shape features need at least four; the 0.02 nm readout error sets the floor
   on `drift_nm` for atomic-resolution series.
-- **Arte
+- **Artefact prevalence is not estimable from this set.** The challenge states its classes are
+  balanced, so the 15 refusals among the 60 test series say nothing about how often real
+  microscopy data contains artefacts. The 45% floor is a statement about the model's
+  confidence, not about the world.
+
+## Reproducing every number
+
+```bash
+python -m src.tem_series      # features, ablation, paired bootstrap
+python -m src.tem_model       # leave-one-out 74.5, refusal curve, predictions.csv
+python -m src.tem_experiment  # the +sig variant, tested and rejected
+python app_tem.py             # demo
+```
+
+`src/tem_series` reports the model **before** the drift rule (72.9); `src/tem_model` adds the
+1.0 nm rule (74.5) and writes `predictions.csv`. Same features, same folds — the difference is
+one physical rule, listed in the ablation table.
