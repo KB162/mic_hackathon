@@ -8,6 +8,8 @@ Microscopy Hackathon 3, problem **1.10 — Distinguishing real features from art
 Sample, Instrument or Beam?** (Roberto dos Reis, Northwestern). Solo entry.
 Two-page write-up: [`docs/summary.pdf`](docs/summary.pdf) · source: [`summary.md`](summary.md) ·
 2-minute video: [`docs/demo.mp4`](docs/demo.mp4).
+The video narration is synthetic (macOS text-to-speech); the demo, analysis, code and every
+number shown are the author's own.
 
 ## The result
 
@@ -68,7 +70,7 @@ is one physical rule, and it is listed in the ablation table.
 | `predictions_experiment.csv` | the rejected variant's answers, for comparison only |
 | `summary.md` | the write-up source |
 | `docs/summary.pdf` | the 2-page PDF submitted to the organisers |
-| `docs/demo.mp4` | the 2-minute video (live demo, narration, validation table) |
+| `docs/demo.mp4` | the 2-minute video (live demo, synthetic narration, validation table) |
 
 `attic/` holds the abandoned first problem (1.11, segmentation): kept for provenance, not
 runnable, and not part of this entry — see `attic/README.md`.
